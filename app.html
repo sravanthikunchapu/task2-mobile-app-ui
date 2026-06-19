@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Appointment Booking App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f7ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.app{
+    width:360px;
+    height:700px;
+    background:white;
+    border-radius:30px;
+    box-shadow:0 10px 30px #aaa;
+    overflow:hidden;
+}
+
+header{
+    background:#5b4bff;
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+
+.screen{
+    padding:25px;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+input,button,select{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border-radius:12px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#5b4bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.card{
+    background:#f0efff;
+    padding:15px;
+    margin:10px 0;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.card:hover{
+    background:#ddd8ff;
+}
+
+.hidden{
+    display:none;
+}
+
+.success{
+    text-align:center;
+    padding-top:80px;
+}
+
+.icon{
+    font-size:60px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+<h1>BookCare</h1>
+<p>Appointment Booking</p>
+</header>
+
+
+<!-- Login Screen -->
+<div class="screen" id="login">
+
+<h2>Welcome 👋</h2>
+
+<input id="email" placeholder="Email">
+
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+
+<!-- Service Screen -->
+<div class="screen hidden" id="service">
+
+<h2>Select Service</h2>
+
+<div class="card" onclick="selectService('Dental Checkup')">
+🦷 Dental Checkup
+</div>
+
+<div class="card" onclick="selectService('Beauty Service')">
+💇 Beauty Service
+</div>
+
+<div class="card" onclick="selectService('Fitness Trainer')">
+🏋️ Fitness Trainer
+</div>
+
+</div>
+
+
+<!-- Specialist Screen -->
+<div class="screen hidden" id="specialist">
+
+<h2>Select Specialist</h2>
+
+<div class="card" onclick="selectDoctor('Dr. Sarah')">
+👩‍⚕️ Dr. Sarah
+</div>
+
+<div class="card" onclick="selectDoctor('Dr. John')">
+👨‍⚕️ Dr. John
+</div>
+
+</div>
+
+
+<!-- Booking Screen -->
+<div class="screen hidden" id="booking">
+
+<h2>Select Date & Time</h2>
+
+<input type="date" id="date">
+
+<select id="time">
+<option>10:00 AM</option>
+<option>12:00 PM</option>
+<option>4:00 PM</option>
+<option>6:00 PM</option>
+</select>
+
+<button onclick="confirmBooking()">
+Confirm Booking
+</button>
+
+</div>
+
+
+<!-- Confirmation -->
+<div class="screen hidden success" id="confirm">
+
+<div class="icon">✅</div>
+
+<h2>Appointment Confirmed</h2>
+
+<p id="details"></p>
+
+<button onclick="location.reload()">
+Book Again
+</button>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+let service="";
+let doctor="";
+
+
+function login(){
+
+let email=document.getElementById("email").value;
+
+if(email==""){
+alert("Enter email");
+return;
+}
+
+show("service");
+
+}
+
+
+function selectService(value){
+
+service=value;
+show("specialist");
+
+}
+
+
+function selectDoctor(value){
+
+doctor=value;
+show("booking");
+
+}
+
+
+function confirmBooking(){
+
+let date=document.getElementById("date").value;
+let time=document.getElementById("time").value;
+
+if(date==""){
+alert("Select date");
+return;
+}
+
+document.getElementById("details").innerHTML=
+service+"<br>"+doctor+"<br>"+date+" at "+time;
+
+show("confirm");
+
+}
+
+
+function show(id){
+
+document.querySelectorAll(".screen")
+.forEach(x=>x.classList.add("hidden"));
+
+document.getElementById(id)
+.classList.remove("hidden");
+
+}
+
+</script>
+
+
+</body>
+</html>
